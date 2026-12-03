@@ -1,2 +1,8 @@
-The biggest change from our original spec to the final build was replacing our planned host only Play Next feature with a general guest Play Again feature. We also added a remove button for queued songs. Play Next would have required separate host permissions and was mostly catered around enqueueFront, whereas Play Again added real model logic by letting guests re-request finished tracks from the history. The method removeRequest was changed to accept a row index and return a boolean so the view would never pass raw song data to the model.
-Before this project, 
+The biggest change from our original spec to the final build was replacing our planned host only Play Next feature with a general guest Play Again feature. 
+We also added a remove button for queued songs. Play Next would have required separate host permissions and was mostly catered around enqueueFront, whereas 
+Play Again added real model logic by letting guests re-request finished tracks from the history. The method removeRequest was changed to accept a row index and 
+return a boolean so the view would never pass raw song data to the model.
+Before this project, I thought separation of concerns just meant splitting the code across multiple files. Now, I see it as keeping the app's data and rules
+completely separate from the UI. Keeping PartyWindow separate from our model classes paid off immensely. We can run all our model tests without opening a window,
+and when our 1 second timer kept wiping out a guest's song selection, we fixed it entirely inside PartyWindow.
+Adding Play Again
