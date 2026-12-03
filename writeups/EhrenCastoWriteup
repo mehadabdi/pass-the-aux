@@ -1,0 +1,16 @@
+Something that changed from our spec to our final was the we weren't able to add the feature that allowed the host
+to bump something to the front. To do this, we would have needed to implement a system that had different users and 
+each user would have to have a different level of access. This would have required a lot more time and effort than we 
+had available, so we decided to focus on other features that were more feasible to implement within our time constraints.
+When I first learned about separation of concerns, I thought it was similar to compartmentalization. I figured that 
+everything would be separated and each would handle a differnt task but there would be limited interaction between them. 
+However, I realized that separation of concerns is more about organizing code in a way that each part has a specific 
+responsibility, and they can interact with each other in a controlled manner. They should also be created together and with
+some level of interaction to make sure that they work well together. This is important because it allows for easier maintenance 
+and scalability of the codebase, as each component can be modified or replaced without affecting the others. The MVC helped 
+because it gave us specific things to focus on and complete first. It was similar to having a checklist of things to do and
+in what order they should be done. We had a lot of ideas on what the app should do, but all of the ideas would have been to much 
+to do all at once. The MVC helped us prioritize and focus on the most important features first, which allowed us to make 
+steady progress and ensure that we were building a solid foundation for the app. Overall, the separation of concerns and the
+ MVC framework were very useful in helping us manage our time and resources effectively, and ultimately led to a successful 
+ implementation of our project.
