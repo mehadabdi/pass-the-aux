@@ -1,1 +1,2 @@
-The biggest change from our original spec to the final build was replacing our planned host only Play Next
+The biggest change from our original spec to the final build was replacing our planned host only Play Next feature with a general guest Play Again feature. We also added a remove button for queued songs. Play Next would have required separate host permissions and was mostly catered around enqueueFront, whereas Play Again added real model logic by letting guests re-request finished tracks from the history. The method removeRequest was changed to accept a row index and return a boolean so the view would never pass raw song data to the model.
+Before this project, 
