@@ -5,4 +5,6 @@ return a boolean so the view would never pass raw song data to the model.
 Before this project, I thought separation of concerns just meant splitting the code across multiple files. Now, I see it as keeping the app's data and rules
 completely separate from the UI. Keeping PartyWindow separate from our model classes paid off immensely. We can run all our model tests without opening a window,
 and when our 1 second timer kept wiping out a guest's song selection, we fixed it entirely inside PartyWindow.
-Adding Play Again
+Adding Play Again showed our design worked well, since PartyQueue.playAgain only took five lines of code by reusing addRequest. Still, passing row numbers from the
+UI meant PartyController had to make sure the screen rows matched the history list order. We handled that by keeping PartyController.refresh() simple on each tick.
+If I started over, I would add a PartyView interface so we could test the controller without a real window, and put all our validation rules into one file.
