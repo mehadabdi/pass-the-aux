@@ -1,0 +1,9 @@
+The biggest change in my part of the build was PartyQueue's remove feature. Our spec had removeRequest take a name and title and return a RequestResult, 
+but it never said what to return on success, so in the final build it takes a row index and returns a boolean. I also added the RequestResult enum myself, 
+since our division of work never assigned it and PartyQueue couldn't compile without it. Before this project, I thought separation of concerns just meant 
+each class does its own job, but now I see it as each layer only knowing what it has to. PartyQueue returns results like GUEST_LIMIT instead of messages, 
+so the controller picks the wording and the rules never touch the screen. Because our method signatures were frozen early, I could build PartyQueue against 
+Tuan's LinkedQueue without either of us changing anything. One weak spot was that PartyQueue depended on Mehad's RequestValidator, so I had to test with a 
+temporary stand-in until it existed. If I started over, I would assign shared pieces like RequestResult up front and keep the blank-input check in one place 
+instead of both Song and the validator. I used GenAI (Claude) to draft the overall organization of my classes and variable names for our spec. I also 
+reviewed the code and asked GenAI to explain the 2-song limit and which inputs could break PartyQueue, which helped me check the rules before integration.
